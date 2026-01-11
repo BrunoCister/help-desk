@@ -1,0 +1,16 @@
+package com.app.help_desk.repository;
+
+import com.app.help_desk.entity.Status;
+import com.app.help_desk.entity.Ticket;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface TicketRepository extends JpaRepository<Ticket, Long> {
+
+    List<Ticket> findByUserId(Long userId);
+
+    List<Ticket> findByStatus(Status status);
+}
