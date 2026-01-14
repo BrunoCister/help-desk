@@ -11,6 +11,3 @@ public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
 
     List<Comentario> findByTicketId(Long ticketId);
 }
-
-
-// AINDA NAO SUBI PRO GIT! SUBIR PRO GIT E CONTINUAR
