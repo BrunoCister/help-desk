@@ -64,6 +64,3 @@ public class ComentarioService {
                 .toList();
     }
 }
-
-
-// REVER OS SERVICES SÓ PRA GARANTIR ANTES DE PASSAR PRO PROXIMO PASSO (FIZ E NAO REVISEI, ESTAVA COM PRESSA)
