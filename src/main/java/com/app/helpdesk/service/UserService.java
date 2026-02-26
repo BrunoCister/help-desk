@@ -2,11 +2,11 @@ package com.app.helpdesk.service;
 
 import com.app.helpdesk.dto.UserRequestDTO;
 import com.app.helpdesk.dto.UserResponseDTO;
-import com.app.helpdesk.entity.Role;
 import com.app.helpdesk.entity.User;
 import com.app.helpdesk.exception.BusinessException;
 import com.app.helpdesk.exception.ResourceNotFoundException;
 import com.app.helpdesk.repository.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,11 +24,13 @@ public class UserService {
             throw new BusinessException("Email já cadastrado");
         }
 
+        String encryptedPassword = new BCryptPasswordEncoder().encode(dto.senha());
+
         User user = User.builder()
                 .nome(dto.nome())
                 .email(dto.email())
-                .senha(dto.senha())
-                .role(Role.USER)
+                .senha(encryptedPassword)
+                .role(dto.role())
                 .build();
 
         User userSalvo = userRepository.save(user);
